@@ -1,219 +1,620 @@
 <!DOCTYPE html>
 <html lang="pt-PT">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>O Teu Nome - Currículo</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --carbon: #17171a;
-    --grafite: #222227;
-    --linha: #34343b;
-    --branco: #f2f2f4;
-    --cinza: #9b9ba5;
-    --roxo: #8b6cf0;
-    --lilas: #c3b3ff;
-    --titulo: "Unbounded", "Helvetica Neue", Arial, sans-serif;
-    --texto: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
-    --lado: 16.5rem;
-  }
-  * { box-sizing: border-box; margin: 0; }
-  body { font-family: var(--texto); background: var(--carbon); color: var(--branco); line-height: 1.7; font-size: 1.05rem; min-height: 100vh; }
-  ::selection { background: var(--roxo); color: #fff; }
-  a { color: inherit; }
-  :focus-visible { outline: 2px solid var(--lilas); outline-offset: 3px; }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Francisco Faria - Curriculum</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Unbounded:wght@600;700;800&display=swap"
+          rel="stylesheet">
+    <style>
+        :root {
+            --carbon: #17171a;
+            --grafite: #222227;
+            --line: #34343b;
+            --white: #f2f2f4;
+            --grey: #9b9ba5;
+            --purple: #8b6cf0;
+            --lilac: #c3b3ff;
+            --text-body: #d6d6dc;
+            --purple-hover: #7656e0;
 
-  /* Menu lateral */
-  .lado {
-    position: fixed; inset: 0 auto 0 0; width: var(--lado);
-    border-right: 1px solid var(--linha);
-    padding: 2.5rem 1.75rem; display: flex; flex-direction: column; gap: 3.5rem;
-  }
-  .marca { font-family: var(--titulo); font-weight: 700; font-size: .95rem; line-height: 1.3; text-decoration: none; }
-  nav { display: flex; flex-direction: column; gap: .4rem; }
-  nav a {
-    position: relative; font-family: var(--titulo); font-weight: 600; font-size: 1.05rem; line-height: 1.4;
-    text-decoration: none; color: var(--cinza); transition: color .15s;
-  }
-  nav a:hover { color: var(--branco); }
-  nav a[aria-current="page"] { color: var(--branco); }
-  nav a[aria-current="page"]::before {
-    content: ""; position: absolute; left: -1.05rem; top: 50%; width: .5rem; height: .5rem;
-    margin-top: -.2rem; border-radius: 50%; background: var(--roxo);
-  }
-  .contactos { margin-top: auto; display: grid; gap: .2rem; font-size: .9rem; color: var(--cinza); }
-  .contactos a { text-decoration: none; }
-  .contactos a:hover { color: var(--lilas); }
+            --title: "Unbounded", "Helvetica Neue", Arial, sans-serif;
+            --text: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  /* Conteúdo */
-  main { margin-left: var(--lado); padding: 4.5rem clamp(1.5rem, 6vw, 5.5rem) 5rem; max-width: calc(var(--lado) + 66rem); }
-  .vista { display: none; }
-  .vista.ativa { display: block; }
-  h1 { font-family: var(--titulo); font-weight: 800; letter-spacing: -.02em; }
-  .nome { font-size: clamp(2.2rem, 5.2vw, 4.6rem); line-height: 1.08; }
-  .titulo { font-size: clamp(1.7rem, 3.2vw, 2.5rem); line-height: 1.15; font-weight: 700; }
-  .funcao { color: var(--cinza); font-size: 1.2rem; margin: 1.6rem 0 2.2rem; }
-  .acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 1.8rem; }
-  .btn { background: var(--roxo); color: #fff; text-decoration: none; font-weight: 500; padding: .75rem 1.4rem; border-radius: 4px; transition: background .15s; }
-  .btn:hover { background: #7656e0; }
-  .ligacao { color: var(--lilas); text-underline-offset: .25em; text-decoration-thickness: 1px; }
-  .ligacao:hover { color: var(--branco); }
+            --side: 16.5rem;
+            --px: clamp(1.5rem, 6vw, 5.5rem);
 
-  .secao { display: grid; grid-template-columns: 12rem minmax(0, 38rem); gap: 1rem 3rem; margin-top: 6rem; }
-  .secao h2 { font-family: var(--titulo); font-weight: 600; font-size: .95rem; color: var(--lilas); line-height: 1.6; }
-  .secao p { color: #d6d6dc; }
-  .secao p + p { margin-top: 1rem; }
+            color-scheme: dark;
+        }
 
-  /* Currículo */
-  .topo { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 2rem; }
-  .pdf { width: 100%; height: calc(100vh - 12rem); min-height: 520px; border: 1px solid var(--linha); border-radius: 4px; background: var(--grafite); }
-  .pdf p { padding: 2rem; color: var(--cinza); }
+        :root[data-theme="light"] {
+            color-scheme: light;
+            --carbon: #f6f5f8;
+            --grafite: #e9e7ef;
+            --line: #d6d3df;
+            --white: #1b1b1f;
+            --grey: #5f5f6b;
+            --purple: #7c5ce6;
+            --lilac: #6a45d8;
+            --text-body: #34343c;
+            --purple-hover: #6a49d1;
+        }
 
-  /* Projetos */
-  .lista { margin-top: 3.5rem; display: grid; gap: 5rem; }
-  .projeto { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 2.5rem; align-items: end; }
-  .projeto:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
-  .projeto:nth-child(even) .thumb { order: 2; }
-  .thumb { position: relative; aspect-ratio: 16 / 10; background: var(--grafite); border-radius: 4px; overflow: hidden; display: grid; place-items: center; color: var(--cinza); font-size: .9rem; }
-  .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .projeto h3 { font-family: var(--titulo); font-weight: 700; font-size: 1.3rem; line-height: 1.25; }
-  .projeto p { color: #d6d6dc; margin: .8rem 0; }
-  .tec { color: var(--cinza); font-size: .92rem; }
-  .links { display: flex; gap: 1.5rem; margin-top: 1rem; font-weight: 500; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+        }
 
-  /* Telemóvel */
-  @media (max-width: 800px) {
-    .lado { position: static; width: auto; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; padding: 1.25rem 1.5rem; border-right: 0; border-bottom: 1px solid var(--linha); }
-    nav { flex-direction: row; gap: 1.4rem; }
-    nav a { font-size: .9rem; }
-    nav a[aria-current="page"]::before { left: 0; right: 0; top: auto; bottom: -.15rem; width: auto; height: 2px; margin: 0; border-radius: 0; }
-    .contactos { display: none; }
-    main { margin-left: 0; padding-top: 2.5rem; }
-    .secao { grid-template-columns: 1fr; margin-top: 4rem; }
-    .projeto, .projeto:nth-child(even) { grid-template-columns: 1fr; gap: 1.2rem; }
-    .projeto:nth-child(even) .thumb { order: 0; }
-    .pdf { height: 75vh; }
-  }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
-</style>
+        body {
+            font-family: var(--text);
+            background: var(--carbon);
+            color: var(--white);
+            line-height: 1.7;
+            font-size: 1.05rem;
+            min-height: 100vh;
+        }
+
+        ::selection {
+            background: var(--purple);
+            color: #fff;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--lilac);
+            outline-offset: 3px;
+        }
+
+        /* Menu */
+        .side {
+            position: fixed;
+            inset: 0 auto 0 0;
+            width: var(--side);
+            border-right: 1px solid var(--line);
+            padding: 2.5rem 1.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 3.5rem;
+        }
+
+        .marca {
+            font-family: var(--title);
+            font-weight: 700;
+            font-size: .95rem;
+            line-height: 1.3;
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            flex-direction: column;
+        }
+
+        nav a {
+            position: relative;
+            font-family: var(--title);
+            font-weight: 600;
+            font-size: 1.5rem;
+            line-height: 1.4;
+            text-decoration: none;
+            color: var(--grey);
+            transition: color .15s;
+            gap: .4rem;
+        }
+
+        nav a:hover {
+            color: var(--white);
+        }
+
+        nav a[aria-current="page"] {
+            color: var(--white);
+        }
+
+        nav a[aria-current="page"]::before {
+            content: "";
+            position: absolute;
+            left: -1.05rem;
+            top: 50%;
+            width: .5rem;
+            height: .5rem;
+            margin-top: -.2rem;
+            border-radius: 50%;
+            background: var(--purple);
+        }
+
+        .contacts {
+            margin-top: auto;
+            display: grid;
+            gap: .2rem;
+            font-size: .9rem;
+            color: var(--grey);
+        }
+
+        .contacts a {
+            text-decoration: none;
+        }
+
+        .contacts a:hover {
+            color: var(--lilac);
+        }
+
+        .theme {
+            flex-shrink: 0;
+            width: 2.25rem;
+            height: 2.25rem;
+            padding: 0;
+            display: grid;
+            place-items: center;
+            font-size: 1rem;
+            line-height: 1;
+            background: none;
+            border: 1px solid var(--line);
+            border-radius: 50%;
+            color: var(--grey);
+            cursor: pointer;
+        }
+
+        .theme:hover {
+            color: var(--white);
+            border-color: var(--purple);
+        }
+
+        .head {
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+        }
+
+        /* Content */
+        main {
+            margin-left: var(--side);
+            padding: 4.5rem var(--px) 5rem;
+            max-width: calc(var(--side) + 66rem);
+        }
+
+        .view {
+            display: none;
+        }
+
+        .view.active {
+            display: block;
+        }
+
+        h1 {
+            font-family: var(--title);
+            font-weight: 800;
+            letter-spacing: -.02em;
+        }
+
+        .name {
+            font-size: clamp(2.2rem, 5.2vw, 4.6rem);
+            line-height: 1.08;
+        }
+
+        .hero {
+            --top-margin: -4.5rem;
+
+            margin: var(--top-margin) calc(16px - var(--px)) 0;
+            padding: 3.5rem calc(var(--px) - 4px) 0.4rem;
+            background: var(--line);
+            border-radius: 0 0 14px 14px;
+        }
+
+        .title {
+            font-size: clamp(1.7rem, 3.2vw, 2.5rem);
+            line-height: 1.15;
+            font-weight: 700;
+        }
+
+        .function {
+            color: var(--grey);
+            font-size: 1.2rem;
+            margin: 1.6rem 0 2.2rem;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1.8rem;
+        }
+
+        .btn {
+            background: var(--purple);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            padding: .75rem 1.4rem;
+            margin: 1rem;
+            border-radius: 4px;
+            transition: background .15s;
+        }
+
+        .btn:hover {
+            background: var(--purple-hover);
+        }
+
+        .conn {
+            color: var(--lilac);
+            text-underline-offset: .25em;
+            text-decoration-thickness: 1px;
+        }
+
+        .conn:hover {
+            color: var(--white);
+        }
+
+        .section {
+            display: grid;
+            grid-template-columns: 12rem minmax(0, 38rem);
+            gap: 1rem 3rem;
+            margin: 3.5rem 0 0 calc(-1 * var(--px));
+            padding: 2.5rem 3rem 2.5rem var(--px);
+            width: fit-content;
+            max-width: calc(100% + var(--px));
+            background: var(--grafite);
+            border-radius: 0 14px 14px 0;
+        }
+
+        .section h2 {
+            font-family: var(--title);
+            font-weight: 600;
+            font-size: .95rem;
+            color: var(--lilac);
+            line-height: 1.6;
+        }
+
+        .section p {
+            color: var(--text-body);
+        }
+
+        .section p + p {
+            margin-top: 1rem;
+        }
+
+        /* CV */
+        .top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .pdf {
+            width: 100%;
+            height: calc(100vh - 12rem);
+            min-height: 520px;
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            background: var(--grafite);
+        }
+
+        .pdf p {
+            padding: 2rem;
+            color: var(--grey);
+        }
+
+        /* Projects */
+        .list {
+            margin-top: 3.5rem;
+            display: grid;
+            gap: 5rem;
+        }
+
+        .project {
+            display: grid;
+            grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+            gap: 2.5rem;
+            align-items: end;
+        }
+
+        .project:nth-child(even) {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+        }
+
+        .project:nth-child(even) .thumb {
+            order: 2;
+        }
+
+        .thumb {
+            position: relative;
+            aspect-ratio: 16 / 10;
+            background: var(--grafite);
+            border-radius: 4px;
+            overflow: hidden;
+            display: grid;
+            place-items: center;
+            color: var(--grey);
+            font-size: .9rem;
+        }
+
+        .thumb img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .project h3 {
+            font-family: var(--title);
+            font-weight: 700;
+            font-size: 1.3rem;
+            line-height: 1.25;
+        }
+
+        .project p {
+            color: var(--text-body);
+            margin: .8rem 0;
+        }
+
+        .tec {
+            color: var(--grey);
+            font-size: .92rem;
+        }
+
+        .links {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1rem;
+            font-weight: 500;
+        }
+
+        /* Phone */
+        @media (max-width: 800px) {
+            .side {
+                position: static;
+                width: auto;
+                flex-direction: row;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+                gap: 1rem 1.5rem;
+                padding: 1.25rem 1.5rem;
+                border-right: 0;
+                border-bottom: 1px solid var(--line);
+            }
+
+            nav {
+                flex-direction: row;
+                gap: 1.4rem;
+            }
+
+            nav a {
+                font-size: .9rem;
+            }
+
+            nav a[aria-current="page"]::before {
+                left: 0;
+                right: 0;
+                top: auto;
+                bottom: -.15rem;
+                width: auto;
+                height: 2px;
+                margin: 0;
+                border-radius: 0;
+            }
+
+            .contacts {
+                display: none;
+            }
+
+            main {
+                margin-left: 0;
+                padding-top: 2.5rem;
+            }
+
+            .section {
+                grid-template-columns: 1fr;
+                margin-top: 4rem;
+                padding: 2rem 1.5rem 2rem var(--px);
+            }
+
+            .project, .project:nth-child(even) {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+
+            .project:nth-child(even) .thumb {
+                order: 0;
+            }
+
+            .pdf {
+                height: 75vh;
+            }
+
+            .hero {
+                margin-top: -2.5rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                transition: none !important;
+            }
+        }
+    </style>
+
+    <script>
+        var t = null;
+        try {
+            t = localStorage.getItem("theme");
+        } catch (e) {
+        }
+        if (!t) t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        document.documentElement.dataset.tema = t;
+    </script>
 </head>
 <body>
 
-<aside class="lado">
-  <a class="marca" href="#inicio">O Teu Nome</a>
-  <nav aria-label="Principal">
-    <a href="#inicio">Início</a>
-    <a href="#curriculo">Currículo</a>
-    <a href="#projetos">Projetos</a>
-  </nav>
-  <div class="contactos">
-    <a href="mailto:o.teu@email.com">o.teu@email.com</a>
-    <a href="https://www.linkedin.com/in/o-teu-perfil" target="_blank" rel="noopener">LinkedIn</a>
-    <a href="https://github.com/o-teu-utilizador" target="_blank" rel="noopener">GitHub</a>
-  </div>
+<aside class="side">
+    <div class="head">
+        <button class="theme" id="theme" type="button">Light Mode</button>
+        <a class="marca" href="#home">Francisco Faria</a>
+    </div>
+
+    <nav aria-label="Principal">
+        <a href="#home">Home</a>
+        <a href="#cv">CV</a>
+        <a href="#projects">Projects</a>
+    </nav>
+
+    <div class="contacts">
+        <a href="mailto:francisco.f.10015@gmail.com">francisco.f.10015@gmail.com</a>
+        <a href="https://www.linkedin.com/in/francisco-faria-935845369" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/Fariaa09" target="_blank" rel="noopener">GitHub</a>
+    </div>
 </aside>
 
 <main>
 
-  <!-- INÍCIO -->
-  <section id="inicio" class="vista">
-    <h1 class="nome">O Teu<br>Nome</h1>
-    <p class="funcao">A tua profissão ou área, por exemplo: engenheiro informático.</p>
-    <div class="acoes">
-      <a class="btn" href="#curriculo">Ver currículo</a>
-      <a class="ligacao" href="#projetos">Ver projetos</a>
-    </div>
-
-    <div class="secao">
-      <h2>Resumo</h2>
-      <div>
-        <p>Escreve aqui um resumo profissional em três ou quatro linhas: a tua formação, as áreas em que tens experiência e o tipo de oportunidades que procuras.</p>
-      </div>
-    </div>
-
-    <div class="secao">
-      <h2>Sobre mim</h2>
-      <div>
-        <p>Primeiro parágrafo: o teu percurso e o que te motiva.</p>
-        <p>Segundo parágrafo: interesses, valores e o que fazes fora do trabalho ou dos estudos.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- CURRÍCULO -->
-  <section id="curriculo" class="vista">
-    <div class="topo">
-      <h1 class="titulo">Currículo</h1>
-      <a class="ligacao" href="curriculo.pdf" target="_blank" rel="noopener">Abrir noutro separador</a>
-    </div>
-    <object class="pdf" data="curriculo.pdf#view=FitH" type="application/pdf" aria-label="Currículo em PDF">
-      <p>O teu navegador não consegue mostrar o PDF aqui. <a class="ligacao" href="curriculo.pdf" target="_blank" rel="noopener">Abre o currículo noutro separador</a>.</p>
-    </object>
-  </section>
-
-  <!-- PROJETOS -->
-  <section id="projetos" class="vista">
-    <h1 class="titulo">Projetos</h1>
-    <div class="lista">
-
-      <article class="projeto">
-        <div class="thumb">Imagem do projeto<img src="img/projeto-1.jpg" alt="Captura de ecrã do Projeto 1" onerror="this.remove()"></div>
-        <div>
-          <h3>Nome do projeto 1</h3>
-          <p>Uma ou duas frases: o problema que resolve e o teu papel no projeto.</p>
-          <span class="tec">Java, Spring Boot</span>
-          <div class="links">
-            <a class="ligacao" href="https://github.com/o-teu-utilizador/projeto-1" target="_blank" rel="noopener">Código</a>
-            <a class="ligacao" href="https://exemplo.com/projeto-1" target="_blank" rel="noopener">Ver online</a>
-          </div>
+    <!-- Home -->
+    <section id="home" class="view">
+        <div class="hero">
+            <h1 class="name">Francisco Faria</h1>
+            <p class="function">Software Engineer</p>
         </div>
-      </article>
 
-      <article class="projeto">
-        <div class="thumb">Imagem do projeto<img src="img/projeto-2.jpg" alt="Captura de ecrã do Projeto 2" onerror="this.remove()"></div>
-        <div>
-          <h3>Nome do projeto 2</h3>
-          <p>Uma ou duas frases: o problema que resolve e o teu papel no projeto.</p>
-          <span class="tec">Python, análise de dados</span>
-          <div class="links">
-            <a class="ligacao" href="https://github.com/o-teu-utilizador/projeto-2" target="_blank" rel="noopener">Código</a>
-          </div>
+        <div class="actions">
+            <a class="btn" href="#cv">Checkout my CV</a>
+            <a class="conn" href="#projects">Checkout my projects</a>
         </div>
-      </article>
 
-      <article class="projeto">
-        <div class="thumb">Imagem do projeto<img src="img/projeto-3.jpg" alt="Captura de ecrã do Projeto 3" onerror="this.remove()"></div>
-        <div>
-          <h3>Nome do projeto 3</h3>
-          <p>Uma ou duas frases: o problema que resolve e o teu papel no projeto.</p>
-          <span class="tec">JavaScript, web</span>
-          <div class="links">
-            <a class="ligacao" href="https://exemplo.com/projeto-3" target="_blank" rel="noopener">Ver online</a>
-          </div>
+        <div class="section">
+            <h2>Summary</h2>
+            <div>
+                <p></p>
+            </div>
         </div>
-      </article>
 
-    </div>
-  </section>
+        <div class="section">
+            <h2>About me</h2>
+            <div>
+                <p></p>
+                <p></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CV -->
+    <section id="cv" class="view">
+        <div class="top">
+            <h1 class="title">Curriculum</h1>
+            <a class="conn" href="Francisco_Faria_CV_Java.pdf" target="_blank" rel="noopener">Open on new tab</a>
+        </div>
+        <object class="pdf" data="Francisco_Faria_CV_Java.pdf#view=FitH" type="application/pdf"
+                aria-label="PDF Curriculum">
+            <p>Your browser can't show the PDF here
+                <a class="conn" href="Francisco_Faria_CV_Java.pdf" target="_blank" rel="noopener">Open it on a new
+                    tab</a>.
+            </p>
+        </object>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="view">
+        <h1 class="title">Projects</h1>
+        <div class="list">
+
+            <article class="project">
+                <div class="thumb">Project image<img src="img/projeto-1.jpg" alt=""
+                                                     onerror="this.remove()"></div>
+                <div>
+                    <h3>Project 1</h3>
+                    <p></p>
+                    <span class="tec">Java, Spring Boot</span>
+                    <div class="links">
+                        <a class="conn" href="https://github.com/o-teu-utilizador/projeto-1" target="_blank"
+                           rel="noopener">Code</a>
+                        <a class="conn" href="https://exemplo.com/projeto-1" target="_blank" rel="noopener">View
+                            online</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project">
+                <div class="thumb">Project image<img src="img/projeto-2.jpg" alt="Screenshot of Project 2"
+                                                     onerror="this.remove()"></div>
+                <div>
+                    <h3>Project 2</h3>
+                    <p></p>
+                    <span class="tec">Python, data analysis</span>
+                    <div class="links">
+                        <a class="conn" href="https://github.com/o-teu-utilizador/projeto-2" target="_blank"
+                           rel="noopener">Code</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project">
+                <div class="thumb">Project image<img src="img/projeto-3.jpg" alt="Screenshot of Project 3"
+                                                     onerror="this.remove()"></div>
+                <div>
+                    <h3>Project 3</h3>
+                    <p></p>
+                    <span class="tec">JavaScript, web</span>
+                    <div class="links">
+                        <a class="conn" href="https://exemplo.com/projeto-3" target="_blank" rel="noopener">View
+                            online</a>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </section>
 
 </main>
 
 <script>
-  const vistas = ["inicio", "curriculo", "projetos"];
-  function mostrar() {
-    const alvo = vistas.includes(location.hash.slice(1)) ? location.hash.slice(1) : "inicio";
-    vistas.forEach(id => document.getElementById(id).classList.toggle("ativa", id === alvo));
-    document.querySelectorAll("nav a").forEach(a => {
-      if (a.getAttribute("href") === "#" + alvo) a.setAttribute("aria-current", "page");
-      else a.removeAttribute("aria-current");
+    const views = ["home", "cv", "projects"];
+
+    function show() {
+        const target = views.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
+
+        views.forEach(
+            id => document.getElementById(id).classList.toggle("active", id === target)
+        );
+
+        document.querySelectorAll("nav a").forEach(
+            a => {
+                if (a.getAttribute("href") === "#" + target)
+                    a.setAttribute("aria-current", "page");
+                else
+                    a.removeAttribute("aria-current");
+            }
+        );
+        window.scrollTo(0, 0);
+    }
+
+    window.addEventListener("hashchange", show);
+    show();
+
+    const button = document.getElementById("theme");
+
+    function refresh() {
+        const light = document.documentElement.dataset.theme === "light";
+        //⏾☀︎
+        button.textContent = light ? "⏾︎" : "☀";
+    }
+
+    button.addEventListener("click", () => {
+        const nw = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+        document.documentElement.dataset.theme = nw;
+        try {
+            localStorage.setItem("theme", nw);
+        } catch (e) {
+        }
+
+        refresh();
     });
-    window.scrollTo(0, 0);
-  }
-  window.addEventListener("hashchange", mostrar);
-  mostrar();
+    refresh();
 </script>
 </body>
 </html>
